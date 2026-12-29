@@ -38,7 +38,7 @@ for pod in $PODS; do
 
   url="$ROOT_URL/$pod/$VERSION/$pod-$VERSION-Release.xcframework.zip"
   echo "Downloading $url"
-  curl -n -L -f -sS "$url" -o "$tmp/$pod.zip"
+  curl --netrc-optional -L -f -sS "$url" -o "$tmp/$pod.zip"
 
   sha="$(shasum -a 256 "$tmp/$pod.zip" | awk '{print $1}')"
   if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{64}$'; then
