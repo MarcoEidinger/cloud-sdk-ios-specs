@@ -1,0 +1,31 @@
+# Tests the release tooling (Makefile targets / scripts) without any secrets or network access to Nexus.
+name: Test scripts
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'Makefile'
+      - '.github/workflows/test-scripts.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'Makefile'
+      - '.github/workflows/test-scripts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  add-sha256:
+    name: add_sha256 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-latest]
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+    - name: Test make add_sha256
+      run: ./scripts/test_add_sha256.sh
